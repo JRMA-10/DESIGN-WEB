@@ -1,8 +1,12 @@
 <script setup>
 defineProps({
-  name: {
+  titulo: {
     type: String,
     required: true,
+  },
+  subtitulo: {
+    type: String, 
+    required: true
   },
   imagem: {
     type: String,
@@ -11,7 +15,7 @@ defineProps({
   largura: {
     type: String,
     default: '300px',
-  },
+  }
 })
 </script>
 
@@ -19,7 +23,8 @@ defineProps({
   <div class="card" :style="{ width: largura }">
     <img v-if="imagem" :src="imagem" :alt="name" />
     <div>
-      <h3>{{ name }}</h3>
+      <h3>{{ titulo }}</h3>
+      <p v-if="subtitulo">{{ subtitulo }}</p>
     </div>
   </div>
 </template>

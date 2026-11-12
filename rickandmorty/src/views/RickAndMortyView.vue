@@ -18,8 +18,21 @@ async function buscarPersonagens() {
 onMounted(buscarPersonagens)
 </script>
 <template>
-  <h2>Rick and Morty</h2>
   <div>
-    <CardPadrao v-for="personagem in personagens" :key="personagem.id" :name="personagem.name" :imagem="personagem.image" />
+    <h2>Rick and Morty</h2>
+    <div>
+      <CardPadrao v-for="personagem in personagens" :key="personagem.id" 
+      :titulo="personagem.name" 
+      :subtitulo="personagem.species"
+      :imagem="personagem.image" />
+    </div>
   </div>
 </template>
+
+<style scoped>
+div {
+  display: flex; 
+  flex-wrap: wrap;
+  justify-content: center;
+}
+</style>
