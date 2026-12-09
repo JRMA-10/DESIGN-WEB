@@ -12,3 +12,9 @@
 <style scoped>
 
 </style>
+
+<script>
+export default {
+    name: "CardsVenda"
+}
+</script>
