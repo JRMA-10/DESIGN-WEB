@@ -4,11 +4,13 @@
       <!-- Coluna 1: Logo e Slogan -->
       <div class="footer-brand">
         <div class="logo-wrapper">
-          <img
-            src="../assets/aurae_logo.svg"
-            alt="AURAE"
-            class="logo-icon"
-          />
+          <RouterLink to="/" aria-label="Ir para a página inicial">
+            <img
+              src="../assets/aurae_logo.svg"
+              alt="AURAE"
+              class="logo-icon"
+            />
+          </RouterLink>
         </div>
         <p class="slogan">Uma nova era no seu vestir.</p>
       </div>
@@ -16,12 +18,9 @@
       <!-- Coluna 2: Links de Navegação -->
       <div class="footer-links">
         <ul>
-          <li><a href="#homens">HOMENS</a></li>
-          <li><a href="#lancamentos">LANÇAMENTOS</a></li>
-          <li><a href="#mulheres">MULHERES</a></li>
-          <li><a href="#infantil">INFANTIL</a></li>
-          <li><a href="#esportes">ESPORTES</a></li>
-          <li><a href="#black-friday">BLACK FRIDAY</a></li>
+          <li v-for="item in linksNavegacao" :key="item.nome">
+            <RouterLink :to="item.to">{{ item.nome }}</RouterLink>
+          </li>
         </ul>
       </div>
 
@@ -73,15 +72,22 @@
   </footer>
 </template>
 
-<script>
-export default {
-  name: "Footer"
-}
+<script setup lang="ts">
+defineOptions({
+  name: 'Footer'
+})
+
+const linksNavegacao = [
+  { nome: 'LANÇAMENTOS', to: '/lancamentos' },
+  { nome: 'HOMENS', to: '/homens' },
+  { nome: 'MULHERES', to: '/mulheres' },
+  { nome: 'INFANTIL', to: '/infantil' },
+  { nome: 'ESPORTES', to: '/esportes' },
+  { nome: 'BLACK FRIDAY', to: '/black-friday' }
+]
 </script>
 
 <style scoped>
-@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&display=swap');
-
 .footer {
   background-color: #2c2d30;
   color: #ffffff;
@@ -117,13 +123,7 @@ export default {
 .logo-icon {
   width: 10rem;
   object-fit: contain;
-}
-
-.logo-text {
-  font-size: 22px;
-  font-weight: 400;
-  letter-spacing: 3px;
-  color: #ffffff;
+  display: block;
 }
 
 .slogan {
@@ -152,7 +152,8 @@ export default {
   transition: color 0.2s ease;
 }
 
-.footer-links a:hover {
+.footer-links a:hover,
+.footer-links a.router-link-active {
   color: #ffffff;
 }
 

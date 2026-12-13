@@ -1,6 +1,10 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 
+defineOptions({
+  name: 'Header'
+})
+
 const menuAberto = ref(false)
 
 const navegacao = ref([
@@ -24,9 +28,9 @@ function fecharMenu() {
 <template>
   <header>
     <h1>
-      <a href="/">
+      <RouterLink to="/" @click="fecharMenu">
         <img src="../assets/aurae_logo.svg" alt="Logo" />
-      </a>
+      </RouterLink>
     </h1>
 
     <!-- Menu de navegação (Desktop e Dropdown Mobile) -->
@@ -38,7 +42,7 @@ function fecharMenu() {
 
       <ul>
         <li v-for="nav in navegacao" :key="nav.nome">
-          <a :href="nav.link" @click="fecharMenu">{{ nav.nome }}</a>
+          <RouterLink :to="nav.link" @click="fecharMenu">{{ nav.nome }}</RouterLink>
         </li>
       </ul>
     </nav>
@@ -46,13 +50,23 @@ function fecharMenu() {
     <div class="acoes-direita">
       <div id="busca">
         <input class="busca-desktop" type="text" placeholder="🔎︎ Buscar" />
-        <button aria-label="Favoritos"><img src="../assets/coracao.svg" alt="Coração" /></button>
-        <button aria-label="Carrinho"><img src="../assets/carrinho.svg" alt="Carrinho" /></button>
-        <button aria-label="Perfil"><img src="../assets/perfil.svg" alt="Perfil" /></button>
+
+        <!--<RouterLink to="/favoritos" class="btn-icone" aria-label="Favoritos" @click="fecharMenu">
+          <img src="../assets/coracao.svg" alt="Coração" />
+        </RouterLink>-->
+
+        <RouterLink to="/carrinho" class="btn-icone" aria-label="Carrinho" @click="fecharMenu">
+          <img src="../assets/carrinho.svg" alt="Carrinho" />
+        </RouterLink>
+
+        <RouterLink to="/perfil" class="btn-icone" aria-label="Perfil" @click="fecharMenu">
+          <img src="../assets/perfil.svg" alt="Perfil" />
+        </RouterLink>
       </div>
 
       <!-- Botão Menu Sanduíche -->
       <button
+        type="button"
         class="menu-sanduiche"
         :class="{ ativo: menuAberto }"
         @click="alternarMenu"
@@ -68,8 +82,6 @@ function fecharMenu() {
 </template>
 
 <style scoped>
-@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap');
-
 * {
   margin: 0;
   padding: 0;
@@ -167,16 +179,17 @@ nav ul li a:hover {
   width: 180px;
 }
 
-#busca button {
+.btn-icone {
   background: none;
   border: none;
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
+  text-decoration: none;
 }
 
-#busca button img {
+.btn-icone img {
   width: 22px;
   height: 22px;
   display: block;
@@ -225,7 +238,6 @@ nav ul li a:hover {
     display: flex;
   }
 
-  /* Transforma o nav em um painel flutuante logo abaixo do header */
   nav {
     position: absolute;
     top: calc(100% + 12px);
@@ -238,7 +250,6 @@ nav ul li a:hover {
     border: 1px solid rgba(255, 255, 255, 0.39);
     padding: 1.5rem;
 
-    /* Escondido por padrão */
     opacity: 0;
     visibility: hidden;
     transform: translateY(-10px);
@@ -283,7 +294,6 @@ nav ul li a:hover {
     gap: 0.75rem;
   }
 
-  /* Move o input de busca para dentro do menu sanduíche para não espremer os ícones */
   .busca-desktop {
     display: none;
   }

@@ -1,40 +1,70 @@
+<script setup lang="ts">
+import { computed } from "vue";
+import { useRouter } from "vue-router";
+
+defineOptions({
+  name: "CardsVenda",
+});
+
+const props = defineProps<{
+  id: number;
+  titulo: string;
+  preco: number;
+  imagem: string;
+}>();
+
+const router = useRouter();
+
+const precoFormatado = computed(() =>
+  props.preco.toLocaleString("pt-BR", {
+    style: "currency",
+    currency: "BRL",
+  })
+);
+
+const abrirProduto = () => {
+  router.push({ name: "produto", params: { id: props.id } });
+};
+</script>
+
 <template>
-  <article class="card-venda">
+  <article @click="abrirProduto">
     <picture class="card-imagem">
-      <img src="../assets/imagens_venda.svg" alt="Vasco da gama" />
+      <img :src="imagem" :alt="titulo" />
     </picture>
     <div class="card-info">
-      <h3>Vestido Vasco da Gama</h3>
-      <p>R$ 250,00</p>
-      <button>Adicionar ao carrinho</button>
+      <h3>{{ titulo }}</h3>
+      <p>{{ precoFormatado }}</p>
+      <button type="button" @click.stop="abrirProduto">
+        Comprar / Ver produto
+      </button>
     </div>
   </article>
 </template>
 
 <style scoped>
-@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap');
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-  font-family: 'Montserrat', sans-serif;
-}
-
-.card-venda {
+article {
   display: flex;
   flex-direction: column;
   width: 100%;
+  border-radius: 16px;
+  background-color: #ffffff;
+  cursor: pointer;
+  transition: box-shadow 0.25s ease, transform 0.2s ease;
+}
+
+article:hover {
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.14);
+  transform: translateY(-2px);
 }
 
 .card-imagem {
   display: block;
   width: 100%;
   aspect-ratio: 3 / 4;
-  border-radius: 16px;
+  border-radius: 16px 16px 0 0;
   overflow: hidden;
   background-color: #eaeaea;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
-  margin-bottom: 12px;
 }
 
 .card-imagem img {
@@ -48,6 +78,10 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
+  background-color: #ffffff;
+  border-radius: 0 0 16px 16px;
+  padding: 0.6rem;
+  flex: 1;
 }
 
 .card-info h3 {
@@ -66,6 +100,7 @@
 
 .card-info button {
   width: 100%;
+  margin-top: auto;
   background-color: #77d353;
   color: #ffffff;
   border: none;
@@ -81,9 +116,3 @@
   background-color: #64bf41;
 }
 </style>
-
-<script>
-export default {
-  name: "CardsVenda"
-}
-</script>

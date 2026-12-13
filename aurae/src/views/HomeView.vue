@@ -1,3 +1,25 @@
+<script setup>
+import { ref } from "vue";
+import { storeToRefs } from "pinia";
+import { useCatalogoStore } from "@/stores/useCatalogoStore";
+import CardsVenda from "../components/CardsVenda.vue";
+import Onda from '@/assets/onda.svg'
+
+defineOptions({
+  name: "HomeView",
+});
+
+const catalogoStore = useCatalogoStore();
+const { catalogos, itensCarrinho, totalItensCarrinho } = storeToRefs(catalogoStore);
+const { adicionarAoCarrinho } = catalogoStore;
+
+const vitrineRef = ref(null);
+
+const irParaCatalogo = () => {
+  vitrineRef.value?.scrollIntoView({ behavior: "smooth" });
+};
+</script>
+
 <template>
   <main class="home">
     <section class="hero">
@@ -6,49 +28,37 @@
       <div class="hero-content">
         <h1>O QUE VOCÊ SENTE, VOCÊ VESTE.</h1>
         <p>Cortes minimalistas e tecidos naturais que traduzem a sua essência.</p>
-        <button class="btn-catalogo">Conheça nosso catálogo</button>
+        <button type="button" class="btn-catalogo" @click="irParaCatalogo">
+          Conheça nosso catálogo
+        </button>
       </div>
     </section>
 
     <!-- Vitrine de Produtos -->
-    <section class="vitrine">
+    <section id="vitrine" ref="vitrineRef" class="vitrine">
       <!-- Faixa laranja ondulada no fundo -->
-      <svg class="wave-bg" viewBox="0 0 1440 320" preserveAspectRatio="none">
-        <path
-          fill="#e27a4d"
-          d="M0,40 C480,140 960,120 1440,50 L1440,260 C960,210 480,220 0,290 Z"
-        ></path>
-      </svg>
+      <img
+        :src="Onda"
+        alt=""
+        aria-hidden="true"
+        class="wave-bg"
+    />
 
       <div class="produtos-grid">
-        <CardsVenda v-for="item in 8" :key="item" />
+        <CardsVenda
+          v-for="catalogo in catalogos"
+          :key="catalogo.id"
+          :id="catalogo.id"
+          :titulo="catalogo.titulo"
+          :preco="catalogo.preco"
+          :imagem="catalogo.imagemURL"
+          :no-carrinho="catalogo.carrinho"
+          @adicionar-carrinho="adicionarAoCarrinho"
+        />
       </div>
     </section>
   </main>
 </template>
-
-<script>
-import CardsVenda from "../components/CardsVenda.vue";
-
-export default {
-  name: "HomeView",
-  components: {
-    CardsVenda,
-  },
-};
-</script>
-
-<!-- Reset global para remover as margens brancas do body/html -->
-<style>
-html,
-body,
-#app {
-  margin: 0;
-  padding: 0;
-  width: 100%;
-  overflow-x: hidden;
-}
-</style>
 
 <style scoped>
 * {
@@ -149,10 +159,11 @@ body,
   top: 48%;
   left: 0;
   width: 100%;
-  height: 280px;
+  height: auto;
   transform: translateY(-50%);
   z-index: 1;
   pointer-events: none;
+  display: block;
 }
 
 .produtos-grid {
