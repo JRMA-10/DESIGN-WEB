@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { storeToRefs } from 'pinia'
 import { useCatalogoStore } from '@/stores/useCatalogoStore'
-import ItemCarrinho from '@/components/ItemCarrinho.vue'
+import ItemCarrinho from '@/components/itemCarrinho.vue'
 
 defineOptions({
   name: 'CarrinhoView'
