@@ -11,7 +11,7 @@ const props = defineProps<{
 }>()
 
 const emit = defineEmits<{
-  (e: 'adicionar-carrinho', payload: { produto: CatalogoItem; tamanho: Tamanho }): void
+  (e: 'adicionar-carrinho', payload: { produto: CatalogoItem; tamanho: Tamanho }): void // Dispara o evento com os dados do produto e o tamanho selecionado
 }>()
 
 const tamanhoSelecionado = ref<Tamanho | null>(props.produto.tamanhos[0] ?? null)
