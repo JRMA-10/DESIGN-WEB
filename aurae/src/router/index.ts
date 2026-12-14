@@ -3,6 +3,7 @@ import HomeView from '@/views/HomeView.vue'
 import CarrinhoView from '@/views/CarrinhoView.vue'
 import ProdutoView from '@/views/ProdutoView.vue'
 import CategoriaView from '@/views/CategoriaView.vue'
+import PerfilView from '@/views/PerfilView.vue'
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -66,7 +67,7 @@ const router = createRouter({
     {
       path: '/perfil',
       name: 'Perfil',
-      component: () => import('@/views/PerfilView.vue')
+      component: PerfilView
     }
   ],
   scrollBehavior() {

@@ -65,7 +65,6 @@ const irParaCatalogo = () => {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
-  font-family: 'Montserrat', sans-serif;
 }
 
 .home {
@@ -176,7 +175,7 @@ const irParaCatalogo = () => {
   gap: 55px 45px;
 }
 
-/* --- RESPONSIVIDADE --- */
+/*RESPONSIVIDADE*/
 @media (max-width: 1024px) {
   .produtos-grid {
     grid-template-columns: repeat(2, 1fr);
