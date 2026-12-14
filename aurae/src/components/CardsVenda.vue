@@ -43,6 +43,7 @@ const abrirProduto = () => {
 </template>
 
 <style scoped>
+
 article {
   display: flex;
   flex-direction: column;
@@ -55,7 +56,7 @@ article {
 
 article:hover {
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.14);
-  transform: translateY(-2px);
+  transform: translateY(-2px); /* O conteúdo sobre um pouco  */
 }
 
 .card-imagem {

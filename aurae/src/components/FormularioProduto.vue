@@ -7,7 +7,7 @@ defineOptions({
 })
 
 const emit = defineEmits<{
-  (e: 'salvar-produto', produto: Omit<CatalogoItem, 'id' | 'carrinho'>): void
+  (e: 'salvar-produto', produto: Omit<CatalogoItem, 'id' | 'carrinho'>): void // Dispara o evento com os dados do produto, omitindo 'id' e 'carrinho' que serão gerados posteriormente
 }>()
 
 const opcoesTamanho: Tamanho[] = ['PP', 'P', 'M', 'G', 'GG']
@@ -30,7 +30,7 @@ const erroMsg = ref('')
 
 const precoNumerico = computed(() => Number(preco.value))
 
-function alternarTamanho(tam: Tamanho) {
+function alternarTamanho(tam: Tamanho) { // Selecionando os tamanhos disponíveis para o produto
   const idx = tamanhosSelecionados.value.indexOf(tam)
   if (idx >= 0) {
     tamanhosSelecionados.value.splice(idx, 1)

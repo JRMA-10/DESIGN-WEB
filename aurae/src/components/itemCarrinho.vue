@@ -11,7 +11,7 @@ const props = defineProps<{
 }>()
 
 const emit = defineEmits<{
-  (e: 'realizar-compra', id: number): void
+  (e: 'realizar-compra', id: number): void // Ao realizar a compra, dispara o evento com o ID do produto para que o componente pai possa processar a compra
 }>()
 
 const precoFormatado = computed(() =>

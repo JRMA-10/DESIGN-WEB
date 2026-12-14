@@ -1,36 +1,29 @@
 <template>
-  <footer class="footer">
-    <div class="footer-content">
+  <footer>
+    <div class="container">
       <!-- Coluna 1: Logo e Slogan -->
-      <div class="footer-brand">
-        <div class="logo-wrapper">
-          <RouterLink to="/" aria-label="Ir para a página inicial">
-            <img
-              src="../assets/aurae_logo.svg"
-              alt="AURAE"
-              class="logo-icon"
-            />
-          </RouterLink>
-        </div>
-        <p class="slogan">Uma nova era no seu vestir.</p>
+      <div class="marca">
+        <RouterLink to="/" aria-label="Ir para a página inicial">
+          <img src="../assets/aurae_logo.svg" alt="AURAE" />
+        </RouterLink>
+        <p>Uma nova era no seu vestir.</p>
       </div>
 
       <!-- Coluna 2: Links de Navegação -->
-      <div class="footer-links">
+      <nav aria-label="Categorias">
         <ul>
           <li v-for="item in linksNavegacao" :key="item.nome">
             <RouterLink :to="item.to">{{ item.nome }}</RouterLink>
           </li>
         </ul>
-      </div>
+      </nav>
 
       <!-- Coluna 3: Contato -->
-      <div class="footer-contact">
+      <div class="contato">
         <h3>Contato</h3>
         <ul>
           <li>
-            <!-- Ícone Localização -->
-            <svg class="contact-icon" viewBox="0 0 24 24" fill="currentColor">
+            <svg viewBox="0 0 24 24" fill="currentColor">
               <path
                 d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"
               />
@@ -38,8 +31,7 @@
             <span>São Paulo</span>
           </li>
           <li>
-            <!-- Ícone Telefone -->
-            <svg class="contact-icon" viewBox="0 0 24 24" fill="currentColor">
+            <svg viewBox="0 0 24 24" fill="currentColor">
               <path
                 d="M6.62 10.79a15.053 15.053 0 006.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"
               />
@@ -47,14 +39,7 @@
             <span>(84) 991000030</span>
           </li>
           <li>
-            <!-- Ícone E-mail -->
-            <svg
-              class="contact-icon"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-            >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <rect x="3" y="5" width="18" height="14" rx="2" />
               <path d="M3 7l9 6 9-6" />
             </svg>
@@ -65,8 +50,7 @@
     </div>
 
     <!-- Linha Divisória e Copyright -->
-    <div class="footer-bottom">
-      <div class="divider"></div>
+    <div class="copyright">
       <p>© 2026 AURAE. Todos os direitos reservados.</p>
     </div>
   </footer>
@@ -88,7 +72,7 @@ const linksNavegacao = [
 </script>
 
 <style scoped>
-.footer {
+footer {
   background-color: #2c2d30;
   color: #ffffff;
   font-family: 'Montserrat', sans-serif;
@@ -97,7 +81,7 @@ const linksNavegacao = [
   box-sizing: border-box;
 }
 
-.footer-content {
+.container {
   max-width: 1200px;
   margin: 0 auto;
   display: flex;
@@ -107,26 +91,28 @@ const linksNavegacao = [
   gap: 40px;
 }
 
+ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+}
+
 /* Coluna 1: Marca */
-.footer-brand {
+.marca {
   display: flex;
   flex-direction: column;
   gap: 16px;
 }
 
-.logo-wrapper {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.logo-icon {
+.marca img {
   width: 10rem;
   object-fit: contain;
   display: block;
 }
 
-.slogan {
+.marca p {
   font-size: 13px;
   font-weight: 300;
   color: #e0e0e0;
@@ -134,47 +120,35 @@ const linksNavegacao = [
 }
 
 /* Coluna 2: Links */
-.footer-links ul {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  display: flex;
-  flex-direction: column;
+nav ul {
   gap: 18px;
 }
 
-.footer-links a {
+nav a {
   text-decoration: none;
   color: #d1d1d1;
   font-size: 14px;
-  font-weight: 400;
   letter-spacing: 1px;
   transition: color 0.2s ease;
 }
 
-.footer-links a:hover,
-.footer-links a.router-link-active {
+nav a:hover,
+nav a.router-link-active {
   color: #ffffff;
 }
 
 /* Coluna 3: Contato */
-.footer-contact h3 {
+.contato h3 {
   font-size: 16px;
   font-weight: 600;
-  margin: 0 0 22px 0;
-  color: #ffffff;
+  margin: 0 0 22px;
 }
 
-.footer-contact ul {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  display: flex;
-  flex-direction: column;
+.contato ul {
   gap: 20px;
 }
 
-.footer-contact li {
+.contato li {
   display: flex;
   align-items: center;
   gap: 18px;
@@ -183,7 +157,7 @@ const linksNavegacao = [
   color: #d1d1d1;
 }
 
-.contact-icon {
+.contato svg {
   width: 16px;
   height: 16px;
   color: #ffffff;
@@ -191,29 +165,23 @@ const linksNavegacao = [
 }
 
 /* Parte Inferior */
-.footer-bottom {
+.copyright {
   max-width: 1300px;
   margin: 50px auto 0;
+  padding-top: 24px;
+  border-top: 1px solid rgba(255, 255, 255, 0.35);
   text-align: center;
 }
 
-.divider {
-  height: 1px;
-  background-color: rgba(255, 255, 255, 0.35);
-  width: 100%;
-  margin-bottom: 24px;
-}
-
-.footer-bottom p {
+.copyright p {
   font-size: 11px;
   font-weight: 300;
   color: #d1d1d1;
   margin: 0;
 }
 
-/* Responsividade para telas menores */
 @media (max-width: 768px) {
-  .footer-content {
+  .container {
     flex-direction: column;
     gap: 35px;
   }
