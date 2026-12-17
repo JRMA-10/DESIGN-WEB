@@ -59,6 +59,7 @@
     <p id="resultados"></p>
     <script>
         const resultado = document.getElementById('resultados')
+        
         for (let i = 0 ; i < 5; i++) {
             resultado.innerHTML += `<span style='font-size: ${i}rem; '>INFOWEB</span> <br> `
         }
@@ -66,11 +67,11 @@
     <button id="mudarbg">MUDAR BG</button>
     <script>
         let ativado = false
-        const mudar = document.getElementById('mudarbg')
+        const mudarbg = document.getElementById('mudarbg')
         mudarbg.addEventListener('click', function (e) {
             if (ativado) {
                 document.body.style.backgroundColor = 'white'
-                ativado = false
+                tivado = faalse
             }
             else { 
                 document.body.style.backgroundColor = 'blue'
